@@ -1,0 +1,100 @@
+/* ---------- Design tokens ---------- */
+:root {
+  --bg: #f4f6fb;
+  --card: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --primary: #2563eb;
+  --good: #16a34a;
+  --warn: #d97706;
+  --bad: #dc2626;
+  --radius: 10px;
+  --shadow: 0 1px 3px rgba(0, 0, 0, .08);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* ---------- Layout ---------- */
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 16px 28px; background: #111827; color: #fff;
+}
+.topbar h1 { margin: 0; font-size: 1.4rem; }
+.subtitle { margin: 4px 0 0; color: #9ca3af; font-size: .85rem; }
+
+main { padding: 0 28px 24px; max-width: 1400px; margin: 0 auto; }
+
+.filters {
+  display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end;
+  padding: 16px 28px; background: var(--card); border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 10;
+}
+.filters label { display: flex; flex-direction: column; font-size: .75rem; color: var(--muted); gap: 4px; }
+select, button {
+  font: inherit; padding: 7px 10px; border: 1px solid var(--border);
+  border-radius: 6px; background: #fff; color: var(--text);
+}
+button { cursor: pointer; background: var(--primary); color: #fff; border-color: var(--primary); }
+button:hover { opacity: .9; }
+
+.card {
+  background: var(--card); border-radius: var(--radius); padding: 16px;
+  box-shadow: var(--shadow); border: 1px solid var(--border);
+}
+.card h2 { margin: 0 0 12px; font-size: 1rem; }
+
+/* ---------- KPI cards ---------- */
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; margin: 20px 0; }
+.kpi-label { font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.kpi-value { font-size: 1.9rem; font-weight: 700; margin: 4px 0; }
+.kpi-delta { font-size: .8rem; color: var(--muted); }
+.kpi-delta.good { color: var(--good); }
+.kpi-delta.bad { color: var(--bad); }
+
+/* ---------- Summary panel ---------- */
+.summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-bottom: 20px; }
+.plain-list { list-style: none; margin: 0; padding: 0; font-size: .9rem; }
+.plain-list li { padding: 8px 0; border-bottom: 1px solid var(--border); line-height: 1.4; }
+.plain-list li:last-child { border-bottom: 0; }
+.count { background: var(--bad); color: #fff; border-radius: 999px; font-size: .75rem; padding: 2px 8px; margin-left: 6px; }
+.count:empty { display: none; }
+
+.tag { display: inline-block; font-size: .68rem; font-weight: 700; padding: 2px 7px; border-radius: 4px; margin-right: 6px; color: #fff; }
+.tag.critical { background: var(--bad); }
+.tag.warning { background: var(--warn); }
+.gate-pass::before { content: "✔ "; color: var(--good); font-weight: 700; }
+.gate-fail::before { content: "✖ "; color: var(--bad); font-weight: 700; }
+
+.badge { padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: .85rem; background: #374151; }
+.badge.good { background: var(--good); }
+.badge.warn { background: var(--warn); }
+.badge.bad  { background: var(--bad); }
+
+/* ---------- Charts ---------- */
+.charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
+.charts .wide { grid-column: 1 / -1; }
+.chart-box { position: relative; height: 280px; }
+
+/* ---------- Table ---------- */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+th { color: var(--muted); font-weight: 600; font-size: .75rem; text-transform: uppercase; }
+td.good { color: var(--good); font-weight: 600; }
+td.bad  { color: var(--bad);  font-weight: 600; }
+
+footer { text-align: center; color: var(--muted); font-size: .78rem; padding: 12px 0 24px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 800px) {
+  .charts { grid-template-columns: 1fr; }
+  .filters, main, .topbar { padding-left: 14px; padding-right: 14px; }
+}

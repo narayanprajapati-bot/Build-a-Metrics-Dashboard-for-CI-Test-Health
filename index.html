@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CI Test Health Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>CI Test Health Dashboard</h1>
+      <p class="subtitle" id="data-range">Simulated pipeline data</p>
+    </div>
+    <span class="badge" id="readiness-badge" role="status">—</span>
+  </header>
+
+  <!-- Filters -->
+  <section class="filters" aria-label="Dashboard filters">
+    <label>Test suite
+      <select id="filter-suite"></select>
+    </label>
+    <label>Test type
+      <select id="filter-type"></select>
+    </label>
+    <label>Time period
+      <select id="filter-period"></select>
+    </label>
+    <button type="button" id="btn-reset">Reset filters</button>
+  </section>
+
+  <main>
+    <!-- KPI cards -->
+    <section class="kpis" id="kpis" aria-label="Key metrics"></section>
+
+    <!-- Summary panel: insights, anomalies, release gates -->
+    <section class="summary" aria-label="Summary panel">
+      <article class="card">
+        <h2>Key insights</h2>
+        <ul id="insights" class="plain-list"></ul>
+      </article>
+      <article class="card">
+        <h2>Anomalies detected <span class="count" id="anomaly-count"></span></h2>
+        <ul id="anomalies" class="plain-list"></ul>
+      </article>
+      <article class="card">
+        <h2>Release readiness gates</h2>
+        <ul id="gates" class="plain-list"></ul>
+      </article>
+    </section>
+
+    <!-- Charts -->
+    <section class="charts" aria-label="Charts">
+      <article class="card wide"><h2>Pass rate trend</h2>
+        <div class="chart-box"><canvas id="chart-passrate" role="img" aria-label="Line chart of daily pass rate"></canvas></div></article>
+      <article class="card"><h2>Code coverage trend</h2>
+        <div class="chart-box"><canvas id="chart-coverage" role="img" aria-label="Line chart of code coverage"></canvas></div></article>
+      <article class="card"><h2>Test execution time (min/day)</h2>
+        <div class="chart-box"><canvas id="chart-duration" role="img" aria-label="Line chart of total execution time"></canvas></div></article>
+      <article class="card"><h2>Defects found per day</h2>
+        <div class="chart-box"><canvas id="chart-defects" role="img" aria-label="Bar chart of defects per day"></canvas></div></article>
+      <article class="card"><h2>Pass rate by suite</h2>
+        <div class="chart-box"><canvas id="chart-suites" role="img" aria-label="Bar chart comparing suites"></canvas></div></article>
+      <article class="card"><h2>Test result distribution</h2>
+        <div class="chart-box"><canvas id="chart-results" role="img" aria-label="Pie chart of passed, failed, skipped"></canvas></div></article>
+      <article class="card"><h2>Defects by test type</h2>
+        <div class="chart-box"><canvas id="chart-types" role="img" aria-label="Pie chart of defects by test type"></canvas></div></article>
+    </section>
+
+    <!-- Suite table -->
+    <section class="card" aria-label="Suite summary table">
+      <h2>Suite health summary</h2>
+      <div class="table-wrap"><table id="suite-table"></table></div>
+    </section>
+  </main>
+
+  <footer>Data is simulated (seeded generator, 45 days). Metric definitions are in <code>js/metrics.js</code>.</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script>window.Chart || document.write('<script src="vendor/chart.umd.js"><\/script>');</script> <!-- offline fallback -->
+  <script src="js/data.js"></script>
+  <script src="js/metrics.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
